@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swetank Mohanty — Software Architect · AI, Data & Cloud Modernization</title>
+<meta name="description" content="Portfolio of Swetank Mohanty — Software Architect specializing in AI, Data, and Cloud Modernization. 9+ years across BFSI and Automotive: Java, Spring, Big Data, ML, and Generative AI." />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="/style.css" rel="stylesheet" type="text/css" media="all">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<!-- Devicon (primary logo source) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+<!-- Font Awesome (generic UI icons only) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<!-- Three.js / GSAP / Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink:     '#0B1220',
+        surface: '#101A2D',
+        raise:   '#16233C',
+        line:    '#1E2C47',
+        mist:    '#93A3BC',
+        paper:   '#E8EDF6',
+        amber:   '#F5A623',
+        circuit: '#67E8F9',
+      },
+      fontFamily: {
+        display: ['"Space Grotesk"','sans-serif'],
+        body:    ['Inter','sans-serif'],
+        mono:    ['"JetBrains Mono"','monospace'],
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  body { background-color:#0B1220; color:#E8EDF6; font-family:Inter,sans-serif; }
+  /* Blueprint drafting grid */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(147,163,188,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(147,163,188,0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .eyebrow { font-family:'JetBrains Mono',monospace; color:#F5A623; letter-spacing:0.12em; font-size:0.78rem; }
+  .card { background:#101A2D; border:1px solid #1E2C47; border-radius:0.75rem; transition:transform .25s ease, border-color .25s ease; }
+  .card:hover { transform:translateY(-4px); border-color:rgba(245,166,35,.55); }
+  .chip { display:inline-flex; align-items:center; gap:.4rem; font-family:'JetBrains Mono',monospace; font-size:.72rem;
+          background:#16233C; border:1px solid #1E2C47; color:#93A3BC; padding:.28rem .6rem; border-radius:9999px; }
+  .chip i, .chip img { font-size:.95rem; width:.95rem; height:.95rem; }
+  .logo-cell { display:flex; flex-direction:column; align-items:center; gap:.45rem; padding:.9rem .4rem; border:1px solid #1E2C47;
+               border-radius:.6rem; background:#101A2D; transition:border-color .2s, transform .2s; }
+  .logo-cell:hover { border-color:rgba(103,232,249,.6); transform:translateY(-3px); }
+  .logo-cell i { font-size:2rem; }
+  .logo-cell img { width:2rem; height:2rem; }
+  .logo-cell span { font-family:'JetBrains Mono',monospace; font-size:.62rem; color:#93A3BC; text-align:center; }
+  .fallback-glyph { width:2rem; height:2rem; border-radius:.4rem; background:#16233C; color:#67E8F9;
+                    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:600; }
+  .timeline-node::before { content:''; position:absolute; left:-0.5rem; top:0.55rem; width:0.9rem; height:0.9rem;
+                           border-radius:9999px; background:#0B1220; border:2px solid #F5A623; }
+  .filter-btn { font-family:'JetBrains Mono',monospace; font-size:.74rem; padding:.4rem .85rem; border-radius:9999px;
+                border:1px solid #1E2C47; color:#93A3BC; transition:all .2s; }
+  .filter-btn:hover { border-color:#F5A623; color:#E8EDF6; }
+  .filter-btn.active { background:#F5A623; color:#0B1220; border-color:#F5A623; font-weight:500; }
+  .cursor-blink { display:inline-block; width:9px; height:1.1em; background:#F5A623; vertical-align:text-bottom;
+                  animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  ::selection { background:rgba(245,166,35,.35); }
+  html:focus-within { scroll-behavior:smooth; }
+  a:focus-visible, button:focus-visible { outline:2px solid #67E8F9; outline-offset:3px; border-radius:4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-blink { animation:none; }
+    *, *::before, *::after { transition-duration:0.01ms !important; animation-duration:0.01ms !important; }
+  }
+</style>
+</head>
+
+<body class="antialiased">
+
+<!-- ============================ NAV ============================ -->
+<nav class="fixed top-0 inset-x-0 z-50 bg-ink/85 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
+    <a href="#top" class="font-display font-700 font-bold tracking-tight text-paper">SM<span class="text-amber">.</span></a>
+    <div class="hidden md:flex items-center gap-6 font-mono text-[0.74rem] text-mist">
+      <a class="hover:text-amber transition-colors" href="#experience">experience</a>
+      <a class="hover:text-amber transition-colors" href="#projects">projects</a>
+      <a class="hover:text-amber transition-colors" href="#skills">skills</a>
+      <a class="hover:text-amber transition-colors" href="#education">education</a>
+      <a class="hover:text-amber transition-colors" href="#certs">certifications</a>
+      <a class="hover:text-amber transition-colors" href="#contact">contact</a>
+    </div>
+    <a href="mailto:swetank.mohanty@outlook.com"
+       class="font-mono text-[0.72rem] px-3.5 py-1.5 rounded-full border border-amber text-amber hover:bg-amber hover:text-ink transition-colors">
+       hire_me()
+    </a>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<header id="top" class="relative min-h-screen flex items-center grid-bg overflow-hidden">
+  <canvas id="mesh" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-ink/40 to-ink"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 pt-28 pb-20 w-full">
+    <p class="eyebrow mb-5" id="hero-eyebrow">// dubai, uae — open to gcc-wide roles</p>
+    <h1 class="font-display font-bold leading-[1.03] tracking-tight text-paper text-5xl sm:text-6xl lg:text-7xl" id="hero-name">
+      Swetank<br/>Mohanty
+    </h1>
+    <p class="mt-6 font-display text-xl sm:text-2xl text-mist max-w-2xl" id="hero-title">
+      Software Architect — <span class="text-amber">AI, Data &amp; Cloud Modernization</span>
+    </p>
+    <p class="mt-5 max-w-2xl text-mist leading-relaxed" id="hero-sub">
+      9+ years designing scalable, cloud-native, data-intensive platforms across BFSI and Automotive —
+      from core-banking microservices to production ML pipelines serving 50K+ predictions a day.
+    </p>
+
+    <p class="mt-8 font-mono text-sm text-circuit/90" aria-hidden="true">
+      <span class="text-mist">$</span> <span id="typed"></span><span class="cursor-blink"></span>
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a href="#projects" class="px-6 py-3 rounded-lg bg-amber text-ink font-display font-semibold hover:brightness-110 transition">View projects</a>
+      <a href="#contact" class="px-6 py-3 rounded-lg border border-line text-paper font-display hover:border-amber transition">Get in touch</a>
+      <div class="flex items-center gap-4 ml-1 text-mist text-lg">
+        <a aria-label="LinkedIn" class="hover:text-amber transition" href="https://linkedin.com/in/shortthirdman" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a aria-label="GitHub" class="hover:text-amber transition" href="https://github.com/shortthirdman" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+        <a aria-label="Medium" class="hover:text-amber transition" href="https://medium.com/@shortthirdman" target="_blank" rel="noopener"><i class="fa-brands fa-medium"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#stats" aria-label="Scroll down" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-mist hover:text-amber transition">
+    <i class="fa-solid fa-chevron-down animate-bounce"></i>
+  </a>
+</header>
+
+<!-- ============================ STATS ============================ -->
+<section id="stats" class="border-y border-line bg-surface/60">
+  <div class="max-w-6xl mx-auto px-5 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div><p class="font-display text-4xl font-bold text-amber"><span class="counter" data-target="9">0</span>+</p><p class="mt-1 font-mono text-[0.7rem] text-mist">years engineering</p></div>
+    <div><p class="font-display text-4xl font-bold text-amber"><span class="counter" data-target="12">0</span></p><p class="mt-1 font-mono text-[0.7rem] text-mist">enterprise projects</p></div>
+    <div><p class="font-display text-4xl font-bold text-amber"><span class="counter" data-target="50">0</span>K+</p><p class="mt-1 font-mono text-[0.7rem] text-mist">daily ML predictions</p></div>
+    <div><p class="font-display text-4xl font-bold text-amber"><span class="counter" data-target="100">0</span>K+</p><p class="mt-1 font-mono text-[0.7rem] text-mist">daily banking txns</p></div>
+  </div>
+</section>
+
+<!-- ============================ SUMMARY ============================ -->
+<section class="max-w-6xl mx-auto px-5 py-20 reveal">
+  <p class="eyebrow">// profile</p>
+  <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-paper">Architect first. Data-native throughout.</h2>
+  <div class="mt-6 grid md:grid-cols-3 gap-8">
+    <p class="md:col-span-2 text-mist leading-relaxed">
+      Software architect and engineering leader with 9+ years of experience designing and delivering scalable,
+      cloud-native, and data-intensive platforms across Banking, Financial Services, Insurance (BFSI), and
+      Automotive domains. Recognized for technical leadership, mentorship, and cross-functional collaboration —
+      consistently aligning engineering and data initiatives with regulatory, operational, and strategic business
+      goals. Deep expertise in Java-based backend development, Python, and modern frontend frameworks, with strong
+      foundations in microservices architecture and distributed systems. Proficient in Big Data engineering,
+      Machine Learning, and Generative AI (LLMs, Agentic AI), with hands-on experience deploying ML-enabled
+      services on AWS using MLOps, DevOps, and Agile practices. AWS Certified and Six Sigma White Belt.
+    </p>
+    <ul class="space-y-3 font-mono text-[0.78rem] text-mist">
+      <li class="flex gap-2"><span class="text-amber">▸</span> BFSI + Automotive domain depth</li>
+      <li class="flex gap-2"><span class="text-amber">▸</span> Java · Spring · Microservices core</li>
+      <li class="flex gap-2"><span class="text-amber">▸</span> Spark · Hadoop · Kafka pipelines</li>
+      <li class="flex gap-2"><span class="text-amber">▸</span> LLMs · RAG · Agentic AI toolkit</li>
+      <li class="flex gap-2"><span class="text-amber">▸</span> Teams of 6–10 led &amp; mentored</li>
+      <li class="flex gap-2"><span class="text-amber">▸</span> MSc Data Science &amp; AI (2026)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ EXPERIENCE ============================ -->
+<section id="experience" class="bg-surface/40 border-y border-line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+    <p class="eyebrow">// experience</p>
+    <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-paper">The pipeline so far</h2>
+
+    <div class="mt-12 relative border-l-2 border-line ml-2 space-y-14">
+
+      <article class="relative pl-8 timeline-node reveal">
+        <p class="font-mono text-[0.72rem] text-circuit">Feb 2024 — Jun 2025 · Delhi, India</p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-paper">Senior Consultant (Deputy Manager) <span class="text-mist font-normal">· Deloitte Touche Tohmatsu India LLP</span></h3>
+        <ul class="mt-4 space-y-2.5 text-mist text-[0.95rem] leading-relaxed list-none">
+          <li>▸ Engineered resilient cloud-native microservices (Java, Spring Boot, Spring Cloud, AWS) supporting data-intensive workloads and ML integrations with <span class="text-paper">99.9% availability</span>.</li>
+          <li>▸ Improved application performance by <span class="text-paper">30–40%</span> through refactoring, query optimization, and caching — cutting average response time by ~250 ms.</li>
+          <li>▸ Led code reviews and design discussions on scalability, observability, and data correctness, reducing post-release issues by ~20%.</li>
+          <li>▸ Established coding standards and design guidelines for teams of <span class="text-paper">6–10 engineers</span>, improving maintainability and reducing rework.</li>
+          <li>▸ Partnered with architects and technical leads across design, development, and documentation to align decisions with long-term enterprise growth.</li>
+          <li>▸ Delivered knowledge transfer via demos, walkthroughs, and documentation while mentoring developers and improving delivery methods.</li>
+        </ul>
+      </article>
+
+      <article class="relative pl-8 timeline-node reveal">
+        <p class="font-mono text-[0.72rem] text-circuit">Oct 2021 — Feb 2024 · Gurugram, India</p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-paper">Advisory System Analyst <span class="text-mist font-normal">· IBM India</span></h3>
+        <ul class="mt-4 space-y-2.5 text-mist text-[0.95rem] leading-relaxed list-none">
+          <li>▸ Operationalized ML models with data science teams via cloud-native deployment, versioning, and monitoring — production inference pipelines handling <span class="text-paper">50K+ predictions/day</span>.</li>
+          <li>▸ Integrated ML outputs (classification, scoring, recommendations) into backend services via REST APIs for real-time and batch inference.</li>
+          <li>▸ Built enterprise analytics platforms with <span class="text-paper">Hadoop, Spark, PySpark, HBase, Hive, and Oozie</span> alongside the Spring Framework.</li>
+          <li>▸ Translated business objectives into data pipelines, APIs, and ML-ready datasets, accelerating feature delivery by ~20%.</li>
+          <li>▸ Managed 3–4 module-level initiatives across 5+ cross-functional teams — 100% milestones on schedule, &gt;95% stakeholder satisfaction.</li>
+          <li>▸ Authored design documents, API contracts, and architecture diagrams (onboarding time −30%); championed TDD with full unit + e2e coverage.</li>
+        </ul>
+      </article>
+
+      <article class="relative pl-8 timeline-node reveal">
+        <p class="font-mono text-[0.72rem] text-circuit">Mar 2021 — Oct 2021 · Pune, India</p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-paper">Consultant — Technology <span class="text-mist font-normal">· Virtusa India</span></h3>
+        <ul class="mt-4 space-y-2.5 text-mist text-[0.95rem] leading-relaxed list-none">
+          <li>▸ Designed Java/Spring Boot microservices for core-banking (TTS Payments) workflows processing <span class="text-paper">100K+ transactions/day</span>; Angular-integrated REST APIs improved UI response ~30%.</li>
+          <li>▸ Hardened platform security with <span class="text-paper">CA SiteMinder SSO and 2FA</span>, strengthening access control.</li>
+          <li>▸ Automated deployments with IBM UrbanCode Deploy + Jenkins CI; raised test coverage to 70%+, reducing post-release defects ~20%.</li>
+          <li>▸ Crafted comprehensive solution designs and implementation plans enabling efficient team execution.</li>
+          <li>▸ Delivered across 10+ Agile sprints with 95% on-time story delivery against regulatory-aligned specifications.</li>
+          <li>▸ Partnered with UX, DevOps, and DBA teams on end-to-end features, cutting release-related issues ~15% while modernizing legacy components.</li>
+        </ul>
+      </article>
+
+      <article class="relative pl-8 timeline-node reveal">
+        <p class="font-mono text-[0.72rem] text-circuit">Jul 2016 — Mar 2020 · Jaipur, India</p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-paper">Software Engineer <span class="text-mist font-normal">· ATCS Nagarro India</span></h3>
+        <ul class="mt-4 space-y-2.5 text-mist text-[0.95rem] leading-relaxed list-none">
+          <li>▸ Built scalable Java EE applications with JasperReports for automated PDF/DOCX reporting — <span class="text-paper">10K+ records/cycle</span>, turnaround improved ~40%.</li>
+          <li>▸ Engineered responsive Angular and Ember.js front ends over REST services (+30% page-load performance) at 99.9% availability on WebSphere / Liberty.</li>
+          <li>▸ Designed microservices architecture enabling independent deployments and −25% feature release cycle time.</li>
+          <li>▸ Automated CI/CD with Jenkins (deployment time −50%); reduced system downtime ~20% through production troubleshooting.</li>
+          <li>▸ Led code reviews and mentored 3–5 junior developers; raised test coverage to 70%+.</li>
+          <li>▸ Researched and adopted new technologies to enhance process, security, and performance across enterprise automotive platforms.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROJECTS ============================ -->
+<section id="projects" class="max-w-6xl mx-auto px-5 py-20">
+  <p class="eyebrow">// projects — 12 enterprise deliveries</p>
+  <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-paper">Built for six global enterprises</h2>
+
+  <div class="mt-8 flex flex-wrap gap-2" id="filters" role="tablist" aria-label="Filter projects by client">
+    <button class="filter-btn active" data-filter="all">all</button>
+    <button class="filter-btn" data-filter="mercedes">mercedes-benz</button>
+    <button class="filter-btn" data-filter="citi">citibank</button>
+    <button class="filter-btn" data-filter="amex">american express</button>
+    <button class="filter-btn" data-filter="prudential">prudential</button>
+    <button class="filter-btn" data-filter="tmf">tata motors finance</button>
+    <button class="filter-btn" data-filter="cat">caterpillar</button>
+  </div>
+
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="project-grid">
+
+    <article class="card p-5 reveal" data-client="mercedes">
+      <p class="font-mono text-[0.68rem] text-circuit">Aug 2016 — Feb 2020 · Mercedes-Benz USA</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">ESS Home-Office (ESS-HO)</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Internal agent web portal for MBUSA spanning multiple sub-modules and applications. Module lead &amp; full-stack developer.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-java-plain colored"></i>Java 7</span>
+        <span class="chip"><i class="devicon-angularjs-plain colored"></i>Angular</span>
+        <span class="chip">EJB 3.0</span><span class="chip">Jasper</span><span class="chip">Sybase</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="mercedes">
+      <p class="font-mono text-[0.68rem] text-circuit">Jan 2017 — Apr 2017 · Mercedes-Benz Canada</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">Vehicle Experience Program (VEP)</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Agent &amp; dealer portal for configuring custom luxury vehicles. Full-stack development end-to-end.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-angularjs-plain colored"></i>Angular 2</span>
+        <span class="chip"><i class="devicon-java-plain colored"></i>Java 8</span>
+        <span class="chip"><i class="devicon-spring-original colored"></i>Spring MVC</span>
+        <span class="chip">IBM DB2</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="mercedes">
+      <p class="font-mono text-[0.68rem] text-circuit">Jun 2017 — Sep 2017 · Mercedes-Benz USA</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">NetStar 5 — Takata &amp; Service Campaigns</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Dealer communication portal — the single entry point for all Sales and AfterSales operational systems across US dealers.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-ember-original-wordmark colored"></i>Ember.js</span>
+        <span class="chip"><i class="devicon-spring-original colored"></i>Spring</span>
+        <span class="chip"><i class="devicon-bootstrap-plain colored"></i>Bootstrap 4</span>
+        <span class="chip">Mainframe</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="mercedes">
+      <p class="font-mono text-[0.68rem] text-circuit">Nov 2017 — Apr 2018 · Mercedes-Benz USA</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">ESSHO Takata Campaigns</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Agent application managing Takata recall campaigns, with rich charting via Chart.js, c3, and d3.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-angularjs-plain colored"></i>Angular 5</span>
+        <span class="chip"><i class="devicon-d3js-plain colored"></i>d3</span>
+        <span class="chip">Chart.js</span><span class="chip">EJB 3.0</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="mercedes">
+      <p class="font-mono text-[0.68rem] text-circuit">May 2018 — Feb 2020 · Mercedes-Benz USA</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">ESSHO RCAAID Tool</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Agent application managing recall campaigns for both Mercedes-Benz USA and Canada.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-java-plain colored"></i>Java 8</span>
+        <span class="chip"><i class="devicon-angularjs-plain colored"></i>Angular 5</span>
+        <span class="chip">Jasper</span><span class="chip">DB2 10.5</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="citi">
+      <p class="font-mono text-[0.68rem] text-circuit">Mar 2021 — Oct 2021 · Citibank N.A.</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">Global Citi-FT Contingency Platform</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Contingency payment system for TTS Payments Transformation — USD funds-transfer continuity during extended outages. Lead full-stack developer.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-spring-original colored"></i>Spring Boot</span>
+        <span class="chip"><i class="devicon-angularjs-plain colored"></i>Angular 11</span>
+        <span class="chip"><i class="devicon-oracle-original colored"></i>Oracle</span>
+        <span class="chip">AutoSys</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="amex">
+      <p class="font-mono text-[0.68rem] text-circuit">Dec 2021 — Jun 2022 · American Express</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">OysterPlus Prospect Personalization</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Offers-personalization recommender engine serving all Amex international markets. Module development lead.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-spring-original colored"></i>Spring Batch</span>
+        <span class="chip"><i class="devicon-mysql-original colored"></i>MySQL</span>
+        <span class="chip">Hive</span><span class="chip">Hazelcast</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="amex">
+      <p class="font-mono text-[0.68rem] text-circuit">Jun 2022 — Oct 2023 · American Express</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">Enterprise Intelligence — Batch</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Enterprise-wide platform democratizing model/logic deployment in the Cornerstone environment: execution, validation, governance, scheduling, and ingestion.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-apachespark-original colored"></i>Spark</span>
+        <span class="chip"><i class="devicon-hadoop-plain colored"></i>Hadoop</span>
+        <span class="chip"><i class="devicon-scala-plain colored"></i>Scala</span>
+        <span class="chip"><i class="devicon-python-plain colored"></i>Python</span>
+        <span class="chip">Oozie</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="amex">
+      <p class="font-mono text-[0.68rem] text-circuit">Jun 2022 — Oct 2023 · American Express</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">Enterprise Intelligence — Real-Time</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Real-time counterpart of the Cornerstone platform — streaming model/logic execution over Kafka with MLaaS, Vault, and OpenShift.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-apachekafka-original"></i>Kafka</span>
+        <span class="chip"><i class="devicon-apachespark-original colored"></i>Spark</span>
+        <span class="chip"><i class="devicon-redhat-plain colored"></i>OpenShift</span>
+        <span class="chip"><i class="devicon-elasticsearch-plain colored"></i>Elastic</span>
+        <span class="chip">Vault</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="prudential">
+      <p class="font-mono text-[0.68rem] text-circuit">Oct 2023 — Feb 2024 · Prudential Financial</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">WSG Pension Retirement Tool</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Defined-benefit pension &amp; insurance management for B2C and B2B — employer-sponsored retirement plans on AWS. Module lead.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>AWS ECS</span>
+        <span class="chip"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+        <span class="chip"><i class="devicon-docker-plain colored"></i>Docker</span>
+        <span class="chip">Salesforce</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="tmf">
+      <p class="font-mono text-[0.68rem] text-circuit">Feb 2024 — Jul 2024 · Tata Motors Finance</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">Loan Originating System (LOS)</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Vehicle-loan processing and sanction platform integrating third-party vendors (eMudhra, NESL) and SDKs. Fully AWS-native CI/CD. Module lead.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-java-plain colored"></i>Java 17/21</span>
+        <span class="chip"><i class="devicon-spring-original colored"></i>Boot 3.2</span>
+        <span class="chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>AWS</span>
+        <span class="chip"><i class="devicon-angularjs-plain colored"></i>Angular 13</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal" data-client="tmf">
+      <p class="font-mono text-[0.68rem] text-circuit">May 2024 — Jul 2024 · Tata Motors Finance</p>
+      <h3 class="mt-1.5 font-display font-semibold text-paper">LOS Policy Engine</h3>
+      <p class="mt-2 text-sm text-mist leading-relaxed">Business-rules engine powering the vehicle-loan journey — rule manipulation and implementation across the sanction pipeline.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="chip"><i class="devicon-java-plain colored"></i>Java 17/21</span>
+        <span class="chip"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+        <span class="chip"><i class="devicon-docker-plain colored"></i>Docker</span>
+        <span class="chip">PrimeNG</span>
+      </div>
+    </article>
+
+    <article class="card p-5 reveal sm:col-span-2 lg:col-span-3" data-client="cat">
+      <div class="lg:flex lg:items-start lg:justify-between lg:gap-8">
+        <div>
+          <p class="font-mono text-[0.68rem] text-circuit">Oct 2024 — Mar 2025 · Caterpillar Inc.</p>
+          <h3 class="mt-1.5 font-display font-semibold text-paper">MineStar® Server Office <span class="text-amber font-mono text-[0.68rem] align-middle ml-2">tech &amp; dev lead</span></h3>
+          <p class="mt-2 text-sm text-mist leading-relaxed max-w-3xl">Integrated mine-operations and mobile-equipment management system. Fleet for Underground delivers real-time machine tracking, assignment, and productivity management — a comprehensive view of all asset operations from anywhere.</p>
+        </div>
+        <div class="mt-4 lg:mt-0 flex flex-wrap gap-1.5 lg:max-w-sm lg:justify-end">
+          <span class="chip"><i class="devicon-spring-original colored"></i>Boot 3.3</span>
+          <span class="chip"><i class="devicon-java-plain colored"></i>Java 21</span>
+          <span class="chip"><i class="devicon-azure-plain colored"></i>Azure</span>
+          <span class="chip"><i class="devicon-redis-plain colored"></i>Redis</span>
+          <span class="chip">ActiveMQ Artemis</span>
+          <span class="chip"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================ SKILLS ============================ -->
+<section id="skills" class="bg-surface/40 border-y border-line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+    <p class="eyebrow">// skills</p>
+    <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-paper">Capability map</h2>
+
+    <div class="mt-10 grid lg:grid-cols-5 gap-10 items-start">
+      <div class="lg:col-span-2 card p-6">
+        <p class="font-mono text-[0.72rem] text-mist mb-3">domain coverage — self-assessed</p>
+        <canvas id="radar" height="300" aria-label="Radar chart of skill domains" role="img"></canvas>
+      </div>
+
+      <div class="lg:col-span-3 space-y-8">
+
+        <div class="reveal">
+          <h3 class="font-mono text-[0.78rem] text-amber mb-3">generative_ai &amp; machine_learning</h3>
+          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/openai/E8EDF6" alt="" loading="lazy"/><span>OpenAI</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/langchain/F5A623" alt="" loading="lazy"/><span>LangChain</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/langgraph/F5A623" alt="" loading="lazy"/><span>LangGraph</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" loading="lazy"/><span>Hugging Face</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/mlflow/0194E2" alt="" loading="lazy"/><span>MLflow</span></div>
+            <div class="logo-cell"><div class="fallback-glyph">R</div><span>RAG</span></div>
+            <div class="logo-cell"><div class="fallback-glyph">V</div><span>Vector DBs</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/modelcontextprotocol/E8EDF6" alt="" loading="lazy"/><span>MCP</span></div>
+            <div class="logo-cell"><i class="devicon-scikitlearn-plain colored"></i><span>scikit-learn</span></div>
+            <div class="logo-cell"><i class="devicon-pandas-plain text-paper"></i><span>Pandas</span></div>
+            <div class="logo-cell"><i class="devicon-numpy-plain colored"></i><span>NumPy</span></div>
+            <div class="logo-cell"><i class="devicon-jupyter-plain colored"></i><span>Jupyter</span></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="font-mono text-[0.78rem] text-amber mb-3">big_data &amp; streaming</h3>
+          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+            <div class="logo-cell"><i class="devicon-apachespark-original colored"></i><span>Spark</span></div>
+            <div class="logo-cell"><i class="devicon-hadoop-plain colored"></i><span>Hadoop</span></div>
+            <div class="logo-cell"><i class="devicon-apachekafka-original text-paper"></i><span>Kafka</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/apachehive/FDEE21" alt="" loading="lazy"/><span>Hive</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/apachehbase/BE160C" alt="" loading="lazy"/><span>HBase</span></div>
+            <div class="logo-cell"><div class="fallback-glyph">Py</div><span>PySpark</span></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="font-mono text-[0.78rem] text-amber mb-3">languages &amp; frameworks</h3>
+          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+            <div class="logo-cell"><i class="devicon-java-plain colored"></i><span>Java 8/17/21</span></div>
+            <div class="logo-cell"><i class="devicon-python-plain colored"></i><span>Python 3</span></div>
+            <div class="logo-cell"><i class="devicon-spring-original colored"></i><span>Spring Boot</span></div>
+            <div class="logo-cell"><i class="devicon-angularjs-plain colored"></i><span>Angular</span></div>
+            <div class="logo-cell"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+            <div class="logo-cell"><i class="devicon-scala-plain colored"></i><span>Scala</span></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="font-mono text-[0.78rem] text-amber mb-3">cloud, devops &amp; data_stores</h3>
+          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+            <div class="logo-cell"><i class="devicon-amazonwebservices-plain-wordmark text-paper"></i><span>AWS</span></div>
+            <div class="logo-cell"><i class="devicon-azure-plain colored"></i><span>Azure</span></div>
+            <div class="logo-cell"><i class="devicon-docker-plain colored"></i><span>Docker</span></div>
+            <div class="logo-cell"><i class="devicon-jenkins-line text-paper"></i><span>Jenkins</span></div>
+            <div class="logo-cell"><i class="devicon-githubactions-plain colored"></i><span>GH Actions</span></div>
+            <div class="logo-cell"><i class="devicon-postgresql-plain colored"></i><span>PostgreSQL</span></div>
+            <div class="logo-cell"><i class="devicon-mysql-original colored"></i><span>MySQL</span></div>
+            <div class="logo-cell"><i class="devicon-mongodb-plain colored"></i><span>MongoDB</span></div>
+            <div class="logo-cell"><i class="devicon-redis-plain colored"></i><span>Redis</span></div>
+            <div class="logo-cell"><i class="devicon-elasticsearch-plain colored"></i><span>Elastic</span></div>
+            <div class="logo-cell"><i class="devicon-grafana-plain colored"></i><span>Grafana</span></div>
+            <div class="logo-cell"><img src="https://cdn.simpleicons.org/splunk/E8EDF6" alt="" loading="lazy"/><span>Splunk</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EDUCATION ============================ -->
+<section id="education" class="max-w-6xl mx-auto px-5 py-20">
+  <p class="eyebrow">// education</p>
+  <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-paper">Formal foundations</h2>
+  <div class="mt-8 grid md:grid-cols-3 gap-5">
+    <div class="card p-6 reveal">
+      <p class="font-mono text-[0.7rem] text-circuit">2025 — 2026 (expected)</p>
+      <h3 class="mt-2 font-display font-semibold text-paper">MSc, Data Science &amp; Artificial Intelligence</h3>
+      <p class="mt-1 text-sm text-mist">Middlesex University Dubai · UAE</p>
+    </div>
+    <div class="card p-6 reveal">
+      <p class="font-mono text-[0.7rem] text-circuit">2021 — 2022</p>
+      <h3 class="mt-2 font-display font-semibold text-paper">PG Certificate, Data Science &amp; ML</h3>
+      <p class="mt-1 text-sm text-mist">Indian Institute of Technology Roorkee · India</p>
+    </div>
+    <div class="card p-6 reveal">
+      <p class="font-mono text-[0.7rem] text-circuit">2011 — 2016</p>
+      <h3 class="mt-2 font-display font-semibold text-paper">B.Tech, Computer Science &amp; Engineering</h3>
+      <p class="mt-1 text-sm text-mist">Sikkim Manipal Institute of Technology · India</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CERTIFICATIONS ============================ -->
+<section id="certs" class="bg-surface/40 border-y border-line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+    <p class="eyebrow">// certifications — curated 14</p>
+    <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-paper">Validated along the way</h2>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+      <div class="card p-4 flex items-center gap-3 reveal"><img class="w-6 h-6" src="https://cdn.simpleicons.org/oracle/F80000" alt="" loading="lazy"/><div><p class="text-paper">OCI Multi-Cloud Architecture</p><p class="font-mono text-[0.65rem] text-mist">Oracle · 04/2025</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><i class="devicon-amazonwebservices-plain-wordmark text-xl text-paper"></i><div><p class="text-paper">Cloud Practitioner Essentials</p><p class="font-mono text-[0.65rem] text-mist">AWS · 08/2023</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><i class="devicon-amazonwebservices-plain-wordmark text-xl text-paper"></i><div><p class="text-paper">Cloud Quest: Cloud Practitioner</p><p class="font-mono text-[0.65rem] text-mist">AWS · 09/2024</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><i class="devicon-googlecloud-plain colored text-xl"></i><div><p class="text-paper">Data Engineering with GCP &amp; AWS</p><p class="font-mono text-[0.65rem] text-mist">Middlesex University Dubai · 05/2026</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><img class="w-6 h-6" src="https://cdn.simpleicons.org/databricks/FF3621" alt="" loading="lazy"/><div><p class="text-paper">Lakehouse Platform Fundamentals</p><p class="font-mono text-[0.65rem] text-mist">Databricks · 08/2024</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><img class="w-6 h-6" src="https://cdn.simpleicons.org/ibm/E8EDF6" alt="" loading="lazy"/><div><p class="text-paper">watsonx Essentials &amp; Foundations</p><p class="font-mono text-[0.65rem] text-mist">IBM · 12/2023</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><img class="w-6 h-6" src="https://cdn.simpleicons.org/ibm/E8EDF6" alt="" loading="lazy"/><div><p class="text-paper">Machine Learning with Python</p><p class="font-mono text-[0.65rem] text-mist">IBM</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><img class="w-6 h-6" src="https://cdn.simpleicons.org/ibm/E8EDF6" alt="" loading="lazy"/><div><p class="text-paper">Data Science Foundations</p><p class="font-mono text-[0.65rem] text-mist">IBM · 11/2023</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><img class="w-6 h-6" src="https://cdn.simpleicons.org/ibm/E8EDF6" alt="" loading="lazy"/><div><p class="text-paper">Big Data Fundamentals</p><p class="font-mono text-[0.65rem] text-mist">IBM</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><i class="devicon-docker-plain colored text-xl"></i><div><p class="text-paper">Docker Developer Essentials</p><p class="font-mono text-[0.65rem] text-mist">IBM · 10/2022</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><span class="fallback-glyph text-sm">SA</span><div><p class="text-paper">Complete Guide to Software Architect</p><p class="font-mono text-[0.65rem] text-mist">—</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><span class="fallback-glyph text-sm">PM</span><div><p class="text-paper">Certified Product Management Basics</p><p class="font-mono text-[0.65rem] text-mist">Pendo.io &amp; MTP · 06/2025</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><span class="fallback-glyph text-sm">CI</span><div><p class="text-paper">Insurance Industry Fundamentals (CIIF™)</p><p class="font-mono text-[0.65rem] text-mist">04/2025</p></div></div>
+      <div class="card p-4 flex items-center gap-3 reveal"><img class="w-6 h-6" src="https://cdn.simpleicons.org/scrumalliance/E8EDF6" alt="" loading="lazy"/><div><p class="text-paper">Scrum Foundation Professional (SFPC)</p><p class="font-mono text-[0.65rem] text-mist">09/2024 — 09/2027</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT / FOOTER ============================ -->
+<footer id="contact" class="grid-bg">
+  <div class="max-w-6xl mx-auto px-5 py-24 text-center">
+    <p class="eyebrow">// contact</p>
+    <h2 class="mt-3 font-display text-4xl sm:text-5xl font-bold text-paper">Let's architect something.</h2>
+    <p class="mt-4 text-mist max-w-xl mx-auto">Open to Software Architect and AI &amp; Data leadership roles across the GCC.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="mailto:swetank.mohanty@outlook.com" class="px-6 py-3 rounded-lg bg-amber text-ink font-display font-semibold hover:brightness-110 transition">
+        <i class="fa-solid fa-envelope mr-2"></i>swetank.mohanty@outlook.com
+      </a>
+      <a href="tel:+971502189367" class="px-6 py-3 rounded-lg border border-line text-paper font-display hover:border-amber transition">
+        <i class="fa-solid fa-phone mr-2"></i>(+971) 50 218 9367
+      </a>
+    </div>
+    <div class="mt-8 flex justify-center gap-6 text-xl text-mist">
+      <a aria-label="LinkedIn" class="hover:text-amber transition" href="https://linkedin.com/in/shortthirdman" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a aria-label="GitHub" class="hover:text-amber transition" href="https://github.com/shortthirdman" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+      <a aria-label="Medium" class="hover:text-amber transition" href="https://medium.com/@shortthirdman" target="_blank" rel="noopener"><i class="fa-brands fa-medium"></i></a>
+    </div>
+    <p class="mt-12 font-mono text-[0.68rem] text-mist/60">© 2026 Swetank Mohanty · Dubai, UAE · built with Tailwind, GSAP, Three.js &amp; Chart.js</p>
+  </div>
+</footer>
+
+<!-- ============================ SCRIPTS ============================ -->
+<script>
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Three.js: microservices node-mesh hero ---------- */
+  const canvas = document.getElementById('mesh');
+  if (canvas && window.THREE) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 1, 1000);
+    camera.position.z = 180;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const COUNT = 95, RANGE = 320, LINK = 62;
+    const nodes = [];
+    const nodeGeo = new THREE.BufferGeometry();
+    const positions = new Float32Array(COUNT * 3);
+    for (let i = 0; i < COUNT; i++) {
+      const n = {
+        x: (Math.random() - .5) * RANGE, y: (Math.random() - .5) * RANGE * .62, z: (Math.random() - .5) * 140,
+        vx: (Math.random() - .5) * .14, vy: (Math.random() - .5) * .14, vz: (Math.random() - .5) * .08
+      };
+      nodes.push(n);
+      positions.set([n.x, n.y, n.z], i * 3);
+    }
+    nodeGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const points = new THREE.Points(nodeGeo, new THREE.PointsMaterial({ color: 0x67E8F9, size: 2.4, transparent: true, opacity: .85 }));
+    scene.add(points);
+
+    const lineGeo = new THREE.BufferGeometry();
+    const maxLines = COUNT * COUNT;
+    const linePos = new Float32Array(maxLines * 6);
+    lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
+    const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: 0x2c4a6e, transparent: true, opacity: .5 }));
+    scene.add(lines);
+
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => {
+      mx = (e.clientX / window.innerWidth - .5) * 18;
+      my = (e.clientY / window.innerHeight - .5) * 12;
+    });
+
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function frame() {
+      let li = 0;
+      for (let i = 0; i < COUNT; i++) {
+        const n = nodes[i];
+        if (!reduced) {
+          n.x += n.vx; n.y += n.vy; n.z += n.vz;
+          if (Math.abs(n.x) > RANGE / 2) n.vx *= -1;
+          if (Math.abs(n.y) > RANGE * .31) n.vy *= -1;
+          if (Math.abs(n.z) > 70) n.vz *= -1;
+        }
+        positions.set([n.x, n.y, n.z], i * 3);
+        for (let j = i + 1; j < COUNT; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x, dy = n.y - m.y, dz = n.z - m.z;
+          if (dx * dx + dy * dy + dz * dz < LINK * LINK) {
+            linePos.set([n.x, n.y, n.z, m.x, m.y, m.z], li);
+            li += 6;
+          }
+        }
+      }
+      nodeGeo.attributes.position.needsUpdate = true;
+      lineGeo.setDrawRange(0, li / 3);
+      lineGeo.attributes.position.needsUpdate = true;
+      camera.position.x += ((reduced ? 0 : mx) - camera.position.x) * .04;
+      camera.position.y += ((reduced ? 0 : -my) - camera.position.y) * .04;
+      camera.lookAt(scene.position);
+      renderer.render(scene, camera);
+      if (!reduced) requestAnimationFrame(frame);
+    }
+    frame();
+    if (reduced) renderer.render(scene, camera); // static single render
+  }
+
+  /* ---------- Typed terminal line ---------- */
+  const typedEl = document.getElementById('typed');
+  const cmd = 'architect --design scalable --stack "java+spark+llm" --deploy cloud-native';
+  if (typedEl) {
+    if (reduced) { typedEl.textContent = cmd; }
+    else {
+      let i = 0;
+      (function type() {
+        if (i <= cmd.length) { typedEl.textContent = cmd.slice(0, i++); setTimeout(type, 34); }
+      })();
+    }
+  }
+
+  /* ---------- GSAP: reveals + counters ---------- */
+  if (window.gsap && window.ScrollTrigger && !reduced) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('#hero-name', { y: 40, opacity: 0, duration: .9, ease: 'power3.out' });
+    gsap.from('#hero-title', { y: 30, opacity: 0, duration: .9, delay: .15, ease: 'power3.out' });
+    gsap.from('#hero-sub',  { y: 30, opacity: 0, duration: .9, delay: .3,  ease: 'power3.out' });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      gsap.from(el, {
+        y: 34, opacity: 0, duration: .7, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }
+      });
+    });
+
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = +el.dataset.target;
+      ScrollTrigger.create({
+        trigger: el, start: 'top 90%', once: true,
+        onEnter: () => gsap.to(el, {
+          innerText: target, duration: 1.6, snap: { innerText: 1 }, ease: 'power1.out'
+        })
+      });
+    });
+  } else {
+    // Reduced motion or GSAP unavailable: show final values immediately
+    document.querySelectorAll('.counter').forEach(el => el.textContent = el.dataset.target);
+  }
+
+  /* ---------- Chart.js: capability radar ---------- */
+  const radarEl = document.getElementById('radar');
+  if (radarEl && window.Chart) {
+    new Chart(radarEl, {
+      type: 'radar',
+      data: {
+        labels: ['Backend & Microservices','Big Data','ML / AI','Generative AI','Cloud & DevOps','Frontend','Leadership'],
+        datasets: [{
+          label: 'Depth',
+          data: [95, 88, 82, 80, 85, 75, 88],
+          backgroundColor: 'rgba(103,232,249,0.12)',
+          borderColor: '#67E8F9',
+          pointBackgroundColor: '#F5A623',
+          pointBorderColor: '#F5A623',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          r: {
+            min: 0, max: 100,
+            angleLines: { color: 'rgba(30,44,71,0.9)' },
+            grid: { color: 'rgba(30,44,71,0.9)' },
+            pointLabels: { color: '#93A3BC', font: { family: "'JetBrains Mono'", size: 10 } },
+            ticks: { display: false }
+          }
+        },
+        animation: reduced ? false : { duration: 1100 }
+      }
+    });
+  }
+
+  /* ---------- Project filters ---------- */
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#project-grid > article');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    cards.forEach(card => {
+      const show = f === 'all' || card.dataset.client === f;
+      card.style.display = show ? '' : 'none';
+    });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }));
+})();
+</script>
+</body>
+</html>

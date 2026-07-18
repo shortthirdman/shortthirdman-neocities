@@ -1,0 +1,29 @@
+{
+  "name": "shortthirdman-neocities",
+  "version": "1.0.0",
+  "description": "ShortThirdMan's Neocities",
+  "keywords": [
+    "personal",
+    "portfolio"
+  ],
+  "homepage": "https://github.com/shortthirdman/shortthirdman-neocities#readme",
+  "bugs": {
+    "url": "https://github.com/shortthirdman/shortthirdman-neocities/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shortthirdman/shortthirdman-neocities.git"
+  },
+  "license": "MIT",
+  "author": "Swetank Mohanty <swetank.mohanty@outlook.com> (shortthirdman)",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+	"start": "parcel",
+    "build": "parcel build",
+    "test": "npm test"
+  },
+  "devDependencies": {
+    "parcel": "latest"
+  }
+}
