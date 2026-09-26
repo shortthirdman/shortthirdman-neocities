@@ -2,8 +2,188 @@
    HTML content. To learn how to do something, just try searching Google for questions like
    "how to change link color." */
 
+/**
+**/
+
+/*
+@import "devicons/css";
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
 body {
-  background-color: white;
-  color: black;
-  font-family: Verdana;
+	background-color:#0B1220;
+	color:#E8EDF6;
+	font-family: Inter,sans-serif;
+}
+
+/* Blueprint drafting grid */
+.grid-bg {
+	background-image:
+	linear-gradient(rgba(147,163,188,0.055) 1px, transparent 1px),
+	linear-gradient(90deg, rgba(147,163,188,0.055) 1px, transparent 1px);
+	background-size: 44px 44px;
+}
+.eyebrow {
+	font-family: 'JetBrains Mono', monospace;
+	color: #F5A623;
+	letter-spacing: 0.12em;
+	font-size: 0.78rem;
+}
+
+.card {
+	background: #101A2D;
+	border: 1px solid #1E2C47;
+	border-radius: 0.75rem;
+	transition: transform .25s ease, border-color .25s ease;
+}
+
+.card:hover {
+	transform: translateY(-4px);
+	border-color: rgba(245, 166, 35, .55);
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: .4rem;
+	font-family: 'JetBrains Mono', monospace;
+	font-size: .72rem;
+	background: #16233C;
+	border: 1px solid #1E2C47;
+	color: #93A3BC;
+	padding: .28rem .6rem;
+	border-radius: 9999px;
+}
+
+.chip i,
+.chip img {
+	font-size: .95rem;
+	width: .95rem;
+	height: .95rem;
+}
+
+.logo-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .45rem;
+	padding: .9rem .4rem;
+	border: 1px solid #1E2C47;
+	border-radius: .6rem;
+	background: #101A2D;
+	transition: border-color .2s, transform .2s;
+}
+
+.logo-cell:hover {
+	border-color: rgba(103, 232, 249, .6);
+	transform: translateY(-3px);
+}
+
+.logo-cell i {
+	font-size: 2rem;
+}
+
+.logo-cell img {
+	width: 2rem;
+	height: 2rem;
+}
+
+.logo-cell span {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: .62rem;
+	color: #93A3BC;
+	text-align: center;
+}
+
+.fallback-glyph {
+	width: 2rem;
+	height: 2rem;
+	border-radius: .4rem;
+	background: #16233C;
+	color: #67E8F9;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: 'JetBrains Mono', monospace;
+	font-weight: 600;
+}
+
+.timeline-node::before {
+	content: '';
+	position: absolute;
+	left: -0.5rem;
+	top: 0.55rem;
+	width: 0.9rem;
+	height: 0.9rem;
+	border-radius: 9999px;
+	background: #0B1220;
+	border: 2px solid #F5A623;
+}
+
+.filter-btn {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: .74rem;
+	padding: .4rem .85rem;
+	border-radius: 9999px;
+	border: 1px solid #1E2C47;
+	color: #93A3BC;
+	transition: all .2s;
+}
+
+.filter-btn:hover {
+	border-color: #F5A623;
+	color: #E8EDF6;
+}
+
+.filter-btn.active {
+	background: #F5A623;
+	color: #0B1220;
+	border-color: #F5A623;
+	font-weight: 500;
+}
+
+.cursor-blink {
+	display: inline-block;
+	width: 9px;
+	height: 1.1em;
+	background: #F5A623;
+	vertical-align: text-bottom;
+	animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+::selection {
+	background: rgba(245, 166, 35, .35);
+}
+
+html:focus-within {
+	scroll-behavior: smooth;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid #67E8F9;
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cursor-blink {
+		animation: none;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
 }

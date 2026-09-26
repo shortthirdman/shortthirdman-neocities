@@ -4,7 +4,8 @@
   "description": "ShortThirdMan's Neocities",
   "keywords": [
     "personal",
-    "portfolio"
+    "portfolio",
+    "neocities"
   ],
   "homepage": "https://github.com/shortthirdman/shortthirdman-neocities#readme",
   "bugs": {
@@ -16,14 +17,35 @@
   },
   "license": "MIT",
   "author": "Swetank Mohanty <swetank.mohanty@outlook.com> (shortthirdman)",
-  "type": "commonjs",
-  "main": "index.js",
+  "private": true,
+  "source": "index.html",
   "scripts": {
-	"start": "parcel",
-    "build": "parcel build",
+    "start": "npm run dev",
+    "dev": "parcel index.html --port 3000",
+    "build": "parcel build index.html --public-url ./",
     "test": "npm test"
   },
+  "parcel": {
+    "extends": "@parcel/config-default",
+    "transformers": {
+      "*.html": [
+        "@parcel/transformer-html"
+      ]
+    }
+  },
   "devDependencies": {
-    "parcel": "latest"
+    "parcel": "^2.14.0",
+    "postcss": "8.5.21"
+  },
+  "dependencies": {
+    "@dev.icons/core": "1.1.0",
+    "@tailwindcss/postcss": "4.3.3",
+    "devicons": "~2.0.1",
+    "tailwindcss": "4.3.3"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.5.6": true,
+    "@swc/core@1.15.43": true,
+    "msgpackr-extract@3.0.4": true
   }
 }
